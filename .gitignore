@@ -1,0 +1,10 @@
+node_modules/
+out/
+cache/
+lib/
+broadcast/
+.env
+agent/*.env
+agent/decisions.json
+*.log
+.DS_Store
