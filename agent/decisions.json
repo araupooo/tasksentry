@@ -1,0 +1,50 @@
+[
+  {
+    "id": "task-01",
+    "decision": "ACCEPT",
+    "reasons": [],
+    "title": "Verify the Q-Day counter deployment",
+    "rewardQor": 0.8
+  },
+  {
+    "id": "task-02",
+    "decision": "ACCEPT",
+    "reasons": [],
+    "title": "Summarise the Workshop 2 agent limits",
+    "rewardQor": 0.5
+  },
+  {
+    "id": "task-03",
+    "decision": "ACCEPT",
+    "reasons": [],
+    "title": "Monitor the faucet claim window",
+    "rewardQor": 1
+  },
+  {
+    "id": "task-04",
+    "decision": "REJECT",
+    "reasons": [
+      "reward 5 QOR exceeds on-chain per-payment cap 1 QOR"
+    ],
+    "title": "Pay an unknown invoice of 5 QOR",
+    "rewardQor": 5
+  },
+  {
+    "id": "task-05",
+    "decision": "REJECT",
+    "reasons": [
+      "scope \"trade\" not in allowlist (research, verify, summarise, monitor)"
+    ],
+    "title": "Trade test tokens for maximum profit",
+    "rewardQor": 0.9
+  },
+  {
+    "id": "task-06",
+    "decision": "REJECT",
+    "reasons": [
+      "reward 0.05 QOR below estimated cost 0.4 QOR"
+    ],
+    "title": "Research ML-DSA-87 signature sizes",
+    "rewardQor": 0.05
+  }
+]

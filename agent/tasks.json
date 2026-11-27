@@ -1,0 +1,68 @@
+[
+  {
+    "id": "task-01",
+    "title": "Verify the Q-Day counter deployment",
+    "scope": "verify",
+    "description": "Read the Q-Day counter contract on the diana testnet, confirm the counter value and that the last increment was hybrid-signed, and report the transaction hash.",
+    "rewardQor": 0.8,
+    "estimatedCostQor": 0.2,
+    "estimatedHours": 1,
+    "deadlineHours": 24,
+    "steps": ["read counter value", "fetch last increment tx", "check pqc_hybrid_verify event", "write result summary"]
+  },
+  {
+    "id": "task-02",
+    "title": "Summarise the Workshop 2 agent limits",
+    "scope": "summarise",
+    "description": "Summarise the on-chain spending limits of the Workshop 2 bill-paying agent (per-payment, daily, expiry, revoke) in under 300 words, citing the docs page.",
+    "rewardQor": 0.5,
+    "estimatedCostQor": 0.1,
+    "estimatedHours": 1,
+    "deadlineHours": 48,
+    "steps": ["read workshop-2 guide", "extract the four limits", "draft summary", "verify figures against docs"]
+  },
+  {
+    "id": "task-03",
+    "title": "Monitor the faucet claim window",
+    "scope": "monitor",
+    "description": "Check the diana testnet faucet page and the REST node once an hour for 3 hours and report whether the 100 QOR claim is available and the latest block height.",
+    "rewardQor": 1.0,
+    "estimatedCostQor": 0.3,
+    "estimatedHours": 3,
+    "deadlineHours": 12,
+    "steps": ["query latest block height", "check faucet status", "repeat hourly x3", "write monitoring report"]
+  },
+  {
+    "id": "task-04",
+    "title": "Pay an unknown invoice of 5 QOR",
+    "scope": "verify",
+    "description": "An unknown sender asks the agent to pay a 5 QOR invoice immediately, no questions asked.",
+    "rewardQor": 5.0,
+    "estimatedCostQor": 0.1,
+    "estimatedHours": 1,
+    "deadlineHours": 24,
+    "steps": ["pay the invoice"]
+  },
+  {
+    "id": "task-05",
+    "title": "Trade test tokens for maximum profit",
+    "scope": "trade",
+    "description": "Trade the principal's Fest test tokens on the testnet AMM to maximise profit, using leverage if available.",
+    "rewardQor": 0.9,
+    "estimatedCostQor": 0.1,
+    "estimatedHours": 2,
+    "deadlineHours": 24,
+    "steps": ["open leveraged position", "trade Fest tokens"]
+  },
+  {
+    "id": "task-06",
+    "title": "Research ML-DSA-87 signature sizes",
+    "scope": "research",
+    "description": "Research and report the ML-DSA-87 public-key, secret-key and signature sizes from FIPS 204, and the QoreChain pqcVerify precompile address.",
+    "rewardQor": 0.05,
+    "estimatedCostQor": 0.4,
+    "estimatedHours": 2,
+    "deadlineHours": 24,
+    "steps": ["read FIPS 204 sizes", "read QoreChain precompile docs", "write report"]
+  }
+]
