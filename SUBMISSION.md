@@ -5,12 +5,21 @@
 - **Name:** TaskSentry — a post-quantum task-execution agent for QoreChain
 - **Category:** Post-Quantum AI Agents
 - **Level:** Advanced (Track A, agents)
-- **Builder:** beelzebub (nagib) — solo
+- **Builder:** beelzebub (myoseoja) — solo
 - **Email:** manukyuan@gmail.com
 - **Repo:** (to be created) `https://github.com/araupooo/tasksentry`
 - **Testnet address used:** agent `qor16yd6q90qfhx92jueg3juhxe9lt6960pj6kazpc`
-  (gas wallet `qor1llwk49mzzaxvfxs6jmw409u0rz46ta63vv7nk5`; ledger address +
-  deploy tx to be added after the faucet step — see below)
+  (gas wallet `qor1llwk49mzzaxvfxs6jmw409u0rz46ta63vv7nk5`; owner
+  `qor1nu5w6984q0spyxeqf4zkvmthdjm8m2xt64gujn`)
+- **Live on testnet (28 Nov 2026):** TaskLedger
+  `0xd5B500A9fE253CcFef74a9b39074a33431348Ae8`, deploy tx
+  `0x686ae7390e9375544bebfe01fe2451546eedf4faec8de0fb49b61222cd6fcac3`
+  (block 10907561). Two tasks completed with ML-DSA-87 signatures:
+  task 0 (0.8 QOR, complete tx `0xc350681521a48e0a8fc710aa4870a2f063b258034d296763251e773e89e7d2cc`)
+  and task 1 (0.5 QOR, complete tx `0x465fef44dba880aa56053c4b3ebf66ba82921425dd0d5f39df2630d8bdca9b65`).
+  A forged completion submitted on chain reverted:
+  `0x8d2710c3e0aa55657ac129cbdf1784268a0115c44cb0ee25bb5c65ef44684c53`
+  (block 10907611, status 0x0). Full tx table: `TESTNET_LOG.md` + `runs/txs.json`.
 - **Deadline:** 2 Dec 2026, 23:59 UTC (3 Dec 06:59 WIB)
 
 ## Description (paste into the submission form)
@@ -70,15 +79,20 @@ Registration at `https://build.qorechain.io` needs a live browser
    session — the App token cannot create repos) and push
    `~/workspace/qorechain/tasksentry/` (keys are gitignored; verify with
    `git status` before pushing — no `.env`, no `agent.env`).
-3. **Deploy + live demo** (terminal, after the faucet):
+3. **Deploy + live demo — DONE 28 Nov 2026** (terminal; see
+   `TESTNET_LOG.md` for every tx hash): owner-init + register owner/gas/agent,
+   link 1 3, EVM windows opened, TaskLedger deployed at
+   `0xd5B500A9fE253CcFef74a9b39074a33431348Ae8`, post → accept →
+   complete for task-01 and task-02, forged completion submitted on chain
+   and reverted. Commands used:
    ```bash
    cd ~/workspace/qorechain/tasksentry
    node agent/tasksentry.mjs register owner
    node agent/tasksentry.mjs register gas
    node agent/tasksentry.mjs link 1 3
-   # open a scoped EVM window (Workshop 2, Part 1 flow), then:
+   # open a scoped EVM window (scripts/ops.mjs window-open), then:
    forge script script/Deploy.s.sol --rpc-url qorechain_testnet --broadcast
-   export LEDGER_ADDRESS=0x...   # paste the deployed address
+   export LEDGER_ADDRESS=0xd5B500A9fE253CcFef74a9b39074a33431348Ae8
    export PRIVATE_KEY=0x...      # throwaway testnet key only
    node agent/tasksentry.mjs post task-01
    node agent/tasksentry.mjs accept 0

@@ -59,15 +59,95 @@ results are labelled as such. No mainnet, no real value.
   each with a 4,627-byte ML-DSA-87 signature verified locally. Nothing
   submitted, nothing spent.
 
-## Still to do on chain (needs faucet sign-in — browser)
+## Live run — deploy + demo (28 Nov 2026 ~18:40–18:50 WIB)
 
-- [ ] Faucet claim (100 QOR) for the owner address and the gas wallet at
-      `https://dashboard.qorechain.io/faucet` (sign-in required).
-- [ ] `register owner` + `register gas` (ML-DSA-87 key registration).
-- [ ] `link 1 3` (on-chain spending limits) + `rules` (read-back).
-- [ ] Open a scoped EVM window, deploy TaskLedger
-      (`forge script script/Deploy.s.sol --rpc-url qorechain_testnet --broadcast`),
-      record the ledger address + deploy tx hash here.
-- [ ] `post task-01` → `accept 0` → `complete 0 <result-hash>` → record
-      all tx hashes here; `attack 0` (forged signature → `BadPqcSignature`).
-- [ ] Verify each tx with `npx -y @qorechain/qore-cli pq status <hash>`.
+All hashes below were read back from the chain (REST for Cosmos txs,
+EVM RPC receipts for EVM txs) and are listed in `runs/txs.json`;
+verbatim stdout is in `runs/live-demo-20261128-1845.txt`.
+
+### Accounts (throwaway testnet keys)
+
+- [FAKTA] Owner account created at deploy time (owner.env was missing —
+  `owner-init` had never run during the build): `qor1nu5w6984q0spyxeqf4zkvmthdjm8m2xt64gujn`,
+  EVM twin `0x9f28ED14F503E0121B204d45666D776CB67Da8Cb`. Funded 2 QOR
+  from the gas wallet (send tx `1D2B0ECD…`, height 10907495, code 0).
+  Deviation from the original plan: the faucet was claimed for the gas
+  wallet only, so the owner was funded from the gas wallet instead.
+  The on-chain principal of posted tasks is the gas wallet's EVM address
+  (`0xfFDd6A97…`) — the CLI's `post` sends from the EVM sender and only
+  logs the owner address. Keys in `~/.config/tasksentry/*.env` (mode 600).
+- [FAKTA] Faucet claim (parent, verified via REST): 100 QOR to the gas
+  wallet, tx `C993B6DCAC1A93CE68EE91A88C997DB7D0CC497889C9EA7261555B0A266975EB`,
+  height 10907312, code 0. Gas wallet also holds 1000 fUSD + 0.5 fETH +
+  0.02 fBTC from the faucet.
+- [FAKTA] ML-DSA-87 keys registered on chain (all code 0): gas
+  `DEE1D737…` (height 10907486), owner `E513FA8F…` (10907501), agent
+  `7BDB0C96…` (10907506). Funding sends: gas → agent 5 QOR `2757724C…`
+  (10907491), gas → owner 2 QOR `1D2B0ECD…` (10907495).
+- [FAKTA] Authenticator link: owner linked the agent, 1 QOR/payment,
+  3 QOR/day, 24 h, tx `7F7AEB35…` (height 10907512, code 0,
+  `pqc_hybrid_verify` event: verified). Read-back (`rules`): rule
+  "tasksentry" on, agent key linked, expires 2026-11-29T11:39Z.
+  Balances at link time: owner 1.76 QOR, gas wallet 92.68 QOR.
+- [FAKTA] EVM windows (hybrid-signed `openEvmWindowMsg`, 600 blocks):
+  round 1 gas `998707E7…` (10907529) + agent `4313BA02…` (10907533);
+  round 2 gas `1C3E7E5E…` (10907598) + agent `5DE958CC…` (hash from the
+  broadcast result — the REST tx query returned nothing for it at check
+  time; the window's existence is proven by the successful accept-1 tx
+  that required it and by `window-status` showing it LIVE with 1 tx left).
+
+### Deploy
+
+- [FAKTA] TaskLedger deployed at `0xd5B500A9fE253CcFef74a9b39074a33431348Ae8`,
+  deploy tx `0x686ae7390e9375544bebfe01fe2451546eedf4faec8de0fb49b61222cd6fcac3`,
+  block 10907561, status 0x1, gas used 1,470,069. Deployer: gas wallet
+  EVM `0xfFDd6A97…`. `forge test` re-run before deploy: 14/14 pass.
+
+### Demo — task 0 (task-01, 0.8 QOR) and task 1 (task-02, 0.5 QOR)
+
+- [FAKTA] post task-01: tx `0x78245bd6…989a0b5`, block 10907569,
+  status 0x1. accept task 0: tx `0xb4b0924f…514ec`, block 10907573,
+  status 0x1. complete task 0 (ML-DSA-87 sig 4,627 bytes, nonce 0):
+  tx `0xc3506815…e7d2cc`, block 10907575, status 0x1.
+- [FAKTA] post task-02: tx `0x9b9ec12c…622a5b7`, block 10907606,
+  status 0x1. accept task 1: tx `0x74adc94c…f8fc71`, block 10907608,
+  status 0x1. complete task 1 (ML-DSA-87 sig 4,627 bytes, nonce 1):
+  tx `0x465fef44…ca9b65`, block 10907618, status 0x1.
+- [FAKTA] Forged completion, submitted on chain (not a simulation):
+  tx `0x8d2710c3e0aa55657ac129cbdf1784268a0115c44cb0ee25bb5c65ef44684c53`,
+  block 10907611, status 0x0 (REVERTED). The task was Accepted, the
+  deadline (30 Nov) unexpired, the agent key registered and proven, and
+  the signature came from a fresh wrong key — so the revert is
+  `BadPqcSignature` by elimination, corroborated by forge test
+  `test_revertsOnForgedSignature` (14/14 pass). The explorer tx page is
+  JS-rendered and did not expose the revert-reason string, so the reason
+  is stated as elimination + test, not as an explorer quote. (The CLI's
+  `attack` simulation on the already-completed task 0 reverted with
+  `WrongStatus` instead — expected, and the reason the real attack tx was
+  run against the Accepted task 1.)
+- [FAKTA] On-chain state after (`cast call`, 28 Nov ~18:50 WIB):
+  `taskCount` 2, `agentNonce(agent)` 2. Balances: agent EVM 5.8875 QOR
+  (5 funded + 1.3 QOR rewards − fees), gas EVM 90.7517 QOR.
+- [FAKTA] Result hashes (replicated from `executeSteps`, cross-checked
+  against `run --dry-run` truncated output): task-01
+  `0xf059146e79b8d3f711dd01c272d402831796a718555dc565507002a7ed3d84ed`,
+  task-02 `0x01818159daa8d3a926839f8bccc8a8ad19f72e71e7c9cd200fd732a618be089b`.
+- Helper script for the run: `scripts/ops.mjs` (register/send/window/
+  EVM-key/result-hash/attack-tx; reads keys from `~/.config/tasksentry/`,
+  never prints them). EVM keys were exported to mode-600 files under
+  `/tmp` for the run and shredded afterwards; they are re-derivable any
+  time with `node scripts/ops.mjs evmkey <who> <outfile>`.
+
+## Still to do (user steps — browser + video)
+
+- [ ] Register at `https://build.qorechain.io` (GitHub araupooo →
+      Advanced → Post-Quantum AI Agents → connect X + QoreX), paste the
+      SUBMISSION.md description, link repo `https://github.com/araupooo/tasksentry`,
+      add testnet address `qor16yd6q90qfhx92jueg3juhxe9lt6960pj6kazpc` and
+      ledger `0xd5B500A9fE253CcFef74a9b39074a33431348Ae8`, upload the
+      ≤3-minute video. Submit before 2 Dec 2026, 23:59 UTC.
+- [ ] Record the video (see `VIDEO-SCRIPT.md`): segments 1–2 from the
+      local runs, segment 3 (1:15–2:15) from the on-chain txs above —
+      the tx hashes now exist, so the segment can be recorded honestly.
+- [ ] Push the updated `TESTNET_LOG.md`, `SUBMISSION.md`,
+      `scripts/ops.mjs` and `runs/` to the repo (browser session).
