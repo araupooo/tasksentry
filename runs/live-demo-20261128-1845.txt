@@ -1,0 +1,29 @@
+task task-01 posted: 0.8 QOR escrowed, deadline 2026-11-29T11:41:17.000Z
+  POSTED  tx 0x78245bd6d28fbffebfc63cfc7321e1fcc66d8672ec1e951e4877d50ea989a0b5  (owner qor1nu5w6984q0spyxeqf4zkvmthdjm8m2xt64gujn)
+  https://explore.qore.network/tx/0x78245bd6d28fbffebfc63cfc7321e1fcc66d8672ec1e951e4877d50ea989a0b5
+task 0: ACCEPTED  tx 0xb4b0924fd22dbe811483c44955d9d9bbca73593100f7d8343bcb3d7cbdb514ec
+  https://explore.qore.network/tx/0xb4b0924fd22dbe811483c44955d9d9bbca73593100f7d8343bcb3d7cbdb514ec
+agent signs completion #0 for task 0: ML-DSA-87 signature 4627 bytes, verifies locally: true
+  COMPLETED ON CHAIN  tx 0xc350681521a48e0a8fc710aa4870a2f063b258034d296763251e773e89e7d2cc
+  https://explore.qore.network/tx/0xc350681521a48e0a8fc710aa4870a2f063b258034d296763251e773e89e7d2cc
+attacker tries completion #1 for task 0 with a forged ML-DSA-87 signature (4627 bytes)
+  BLOCKED by the ledger: WrongStatus
+ledger 0xd5B500A9fE253CcFef74a9b39074a33431348Ae8 — 1 task(s)
+task 0: Completed  principal 0xfFDd6A9762174cC49A1A96Dd57978f18ABA5f751  agent 0xd11ba015e04Dcc554B994465Cb9b25FAF45d3C32
+  intent 0xe267c076de99ce345d18f7434b0c52c35e40b97eb245302d69fc90834922bf28  reward 0.8 QOR  deadline 2026-11-29T11:41:17.000Z  result 0xf059146e79b8d3f711dd01c272d402831796a718555dc565507002a7ed3d84ed
+gas window opened: 600 blocks, 5 txs, 5 QOR budget  1C3E7E5EFA176CE6DEDFC9D8743EB6922F6609CF33542C2FE807B9C5683A9207
+agent window opened: 600 blocks, 2 txs, 1 QOR budget  5DE958CCC8FD3D2D094ADAF8BE2FB7DBF549739D27AD57AAED48821DA0B97578
+task task-02 posted: 0.5 QOR escrowed, deadline 2026-11-30T11:42:11.000Z
+  POSTED  tx 0x9b9ec12c96a0ba524641af88331ca69914e3856548e04f3728a1d7696622a5b7  (owner qor1nu5w6984q0spyxeqf4zkvmthdjm8m2xt64gujn)
+  https://explore.qore.network/tx/0x9b9ec12c96a0ba524641af88331ca69914e3856548e04f3728a1d7696622a5b7
+task 1: ACCEPTED  tx 0x74adc94cbf6eb921b8a05683fd18131808d1e3452003b59121e5ac1533f8fc71
+  https://explore.qore.network/tx/0x74adc94cbf6eb921b8a05683fd18131808d1e3452003b59121e5ac1533f8fc71
+attacker submits forged completion #1 for task 1 (4627-byte ML-DSA-87 sig, wrong key)
+  attack tx 0x8d2710c3e0aa55657ac129cbdf1784268a0115c44cb0ee25bb5c65ef44684c53  status: reverted (reverted = ledger refused it on chain)
+  https://explore.qore.network/tx/0x8d2710c3e0aa55657ac129cbdf1784268a0115c44cb0ee25bb5c65ef44684c53
+agent signs completion #1 for task 1: ML-DSA-87 signature 4627 bytes, verifies locally: true
+  COMPLETED ON CHAIN  tx 0x465fef44dba880aa56053c4b3ebf66ba82921425dd0d5f39df2630d8bdca9b65
+  https://explore.qore.network/tx/0x465fef44dba880aa56053c4b3ebf66ba82921425dd0d5f39df2630d8bdca9b65
+ledger 0xd5B500A9fE253CcFef74a9b39074a33431348Ae8 — 2 task(s)
+task 1: Completed  principal 0xfFDd6A9762174cC49A1A96Dd57978f18ABA5f751  agent 0xd11ba015e04Dcc554B994465Cb9b25FAF45d3C32
+  intent 0x47e1ff41dfa90fc4e5edb010ec79f2d69075be69b8d16f5be8dcefb127d079ac  reward 0.5 QOR  deadline 2026-11-30T11:42:11.000Z  result 0x01818159daa8d3a926839f8bccc8a8ad19f72e71e7c9cd200fd732a618be089b
