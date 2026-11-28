@@ -175,3 +175,8 @@ attribution list — the fest rule is to credit every kit and library used.
   or principal, never caller-controlled.
 - No mainnet, no real funds, no real keys: every key in the demo is a
   throwaway testnet key.
+
+## Fest status
+
+- Submitted to QoreChain Build Before Q-Day (Advanced, Post-Quantum AI Agents) — live on the diana testnet, demo video [`demo/tasksentry-demo.mp4`](demo/tasksentry-demo.mp4) (2:17). QoreChain Build GitHub App installed 28 Nov 2026.
+
